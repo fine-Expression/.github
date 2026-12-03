@@ -1,41 +1,32 @@
 name: Task
-description: A change or fix. Bots and API-filed issues do not use this form.
+description: A narrow, verifiable piece of work
+labels: []
 body:
-  - type: dropdown
-    id: area
-    attributes:
-      label: Bereich
-      options:
-        - kia documents
-        - kia AI
-        - kia (other)
-        - fex
-        - CI / Pipeline
-        - other
-    validations:
-      required: true
-  - type: dropdown
+  - type: input
     id: responsible
     attributes:
       label: Responsible person
-      description: The human who owns decisions on this issue. Choose Basti if you are not sure; he will reassign.
-      options:
-        - bgraff-fE (Basti, default / reassigns)
-        - maland (Hammad)
-        - IntissarNehdi
-        - 4-dash
-        - WiRetz
+      description: GitHub handle of the responsible human. Leave empty if unknown.
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: Description
+      description: The problem or goal, in English, with narrow scope.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
       label: Expected behaviour
+      description: What should be true when this is done, written so it can be verified.
     validations:
       required: true
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Alignment
+      options:
+        - label: Still being aligned with a colleague – do not start yet
+          required: false
