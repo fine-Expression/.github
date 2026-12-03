@@ -1,0 +1,41 @@
+name: Task
+description: A change or fix. Bots and API-filed issues do not use this form.
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Bereich
+      options:
+        - kia documents
+        - kia AI
+        - kia (other)
+        - fex
+        - CI / Pipeline
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: responsible
+    attributes:
+      label: Responsible person
+      description: The human who owns decisions on this issue. Choose Basti if you are not sure; he will reassign.
+      options:
+        - bgraff-fE (Basti, default / reassigns)
+        - maland (Hammad)
+        - IntissarNehdi
+        - 4-dash
+        - WiRetz
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
